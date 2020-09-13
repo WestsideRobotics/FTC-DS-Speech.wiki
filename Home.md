@@ -29,7 +29,7 @@ Change the default "text" to the actual message that you want.  The OpMode will 
 
 Unlike the regular typed Telemetry that appears on the DS screen, spoken audio Telemetry does not require a "Telemetry.update" command.
 
-### Step 2 - Allow Time
+### Step 2 - Allow time if needed
 
 The command Telemetry.speak **begins** playing the spoken message.  The OpMode will immediately move to the next command.  If the program ends soon, your message might not finished playing.  Or, you might want the robot's next action to begin only when the audio speech has finished.
 
@@ -45,11 +45,11 @@ A better way to wait, is to use a Timer, like this:
 
 <p align="center">[[/images/0050-timer-loop-circle.png|]]<p>
 
-It's optional for the Timer loop to include a printed message with audio playback status.
+In general, it's optional for a Timer loop to include a printed message with robot status.
 
 <p align="center">[[/images/0060-timer-message-circle.png|]]<p>
 
-The loop can also include Blocks for checking sensors, starting or ending other robot actions, etc.  These would not be possible with a long sleep command.
+The loop can also include Blocks for checking sensors, starting or ending other robot actions, etc.  These would not be possible during a long Sleep command.
 
 Timers in FTC Blocks are described in more detail at [this tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki#timer-examples).
 
@@ -59,7 +59,9 @@ If the audio playback is not starting immediately or after a consistent delay, s
 
 Save and run your OpMode.  Make sure you've turned up the Driver Station's audio volume (not the ringtone volume).
 
-If the words don't sound the way you want, you can adjust the text.  Here, clearly understood audio is probably more important than the exact spelling or punctuation of the typed text.
+If the words don't sound the way you want, adjust the text.  Clearly understood audio is probably more important than the exact spelling or punctuation of the typed text.
+
+<p align="center">[[/images/0090-phonetic-spelling.png|]]<p>
 
 That's it!   Enjoy this fun and useful feature of FTC Blocks.
 
@@ -68,41 +70,49 @@ That's it!   Enjoy this fun and useful feature of FTC Blocks.
 
 ### Advanced Topics
 
-## Use in Development
-## Languages
-## Boolean for playback time
-## Toggle all debug audio
-## fast replays and audio triggers -- gamepad and sensor
-
+- Use in Development
+- Numeric and Boolean values
+- Languages
+- Boolean for playback time
+- Toggle all debug audio
+- fast replays and audio triggers -- gamepad and sensor
 
 ***
 
 
 ### Use in Development
 
-This feature can also be valuable in debugging programs.  For example:
+Sounds can be a very useful tool for programming and debugging.  They can mark the transition from one autonomous action to another, often very hard to see.  Audio provides fast, hands-off feedback, from inside your running code.  For example:
 
-Speak "drive forward 10 inches and stop" - did that happen?
-Speak "color sensor sees RED" (or BLUE) - was the sensor correct?
+Speak "Step 1", "Step 2", Step 3", etc. - did they happen in order?
+Speak "Drive forward 10 inches and stop." - did that happen?
+Speak "Color sensor sees Red." (or Blue) - was the sensor correct?
 
-If your OpMode is not behaving as expected, audio feedback can help find the problem.
+If your OpMode is not behaving as expected, audio feedback can help you find the problem in your code.
 
-Sounds can be a very useful tool for programming and debugging.  They can mark the transition from one autonomous action to another, often very hard to see.  Different sounds can indicate certain conditions, such as encoder ranges or sensor values, or different stages in the program.  Sometimes the robot is executing an unexpected or unknown operation, easily identified with a unique sound.
 
-Even simple counting values can be indicated with a repeated "click" word, or by stating a number that increments in a loop.
+## Numeric and Boolean values
 
-TTS can even report values from variables -- numeric and Boolean!  Use this for sensor data, to impress your friends and neighbors.
+Spoken text can be generated from other sources, using the "create text" Block.  Here are two examples that say (in words) numeric and Boolean values.
+
+<p align="center">[[/images/0070-create-text.png|]]<p>
+
+Even better, this feature can say (in words) a value coming directly from an encoder, sensor, or gamepad.  Some values have a large number of digits -- you don't need to hear all of them.
+
+<p align="center">[[/images/0080-trigger-value-circle.png|]]<p>
+
+This feature expands the ways that DS Speech can help with development and debugging.
 
 
 ## Languages
 
 In Android, you can change the default language for TTS playback.  This is not the same as the overall default language of the phone.
 
-You will need an internet download, so close the FTC app and open a regular WiFi internet connection.
+Setting this up requires an internet download to the DS phone, so close the FTC app and open a regular WiFi internet connection.
 
-In the phone's Settings menu, open "Languages & input".  Then choose "Text-to-speech output", not "Languages".
+In the DS phone's Settings menu, open "Languages & input".  Then choose "Text-to-speech output", **not** "Languages".
 
-Next to Google TTS Engine, touch the Settings icon (small image of a gear).
+Next to "Google TTS Engine", touch the Settings icon (small image of a gear).
 
 Select "Install voice data", and choose the preferred language (and country/region dialect).  You may also choose a preferred voice; touch each one to hear a sample.
 
@@ -137,19 +147,24 @@ This parallel/Boolean technique assumes that (a) both messages start at the same
 
 ## Toggle all debug audio
 
-Audio cues for key OpMode actions are useful, but can slow down the overall sequence.  Manually adding and removing these TTS messages takes a lot of work.  Consider using a single Boolean variable to turn on and off all such TTS messages.  When the OpMode is ready for smooth/continuous runs, simply change "useAudio" from TRUE to FALSE.
+Audio cues for key OpMode actions are useful, but can slow down the overall sequence.  Manually adding and removing these TTS messages takes a lot of work.  Consider using a single Boolean variable to turn on and off all such TTS messages.  When the OpMode is ready for smooth/continuous runs, simply change "useAudio" from TRUE to FALSE.  There's no need to manually delete all the message code from your OpMode.
 
 
 A more advanced solution is to set this Boolean during INIT, using the gamepad.  A fun programming exercise!
 
 
-## fast replays and audio triggers -- gamepad and sensor
+## Fast replays and audio triggers -- gamepad and sensor
+
+This is a special warning about playing sounds and speech during TeleOp OpModes.  Most TeleOp programs in Blocks are an **iterative** OpMode, meaning the code runs in a single overall loop.  This loop cycles or repeats very fast, often every 5-10 milliseconds.  faster than...
+
 
 A timed pause is essential if a sound plays in a tight loop.  The audio file will start repeatedly, often so fast that it sounds like static noise or an irritating staccato of continuous starts.  
 
-Even if a **gamepad button** triggers playback in a repeat loop, a pause is still needed.  The loop cycles faster than a human can release the button, causing that staccato of repeated starts.  A "backlog" of waiting playbacks can build up; the sounds may continue spilling out long after the button has been released.  Eventually the queued files will all play, and the sounds will stop.
+Even if a **gamepad button** triggers playback in a repeat loop, a pause is still needed.  The loop cycles faster than a human can release the button, causing a staccato of repeated starts.  A "backlog" of waiting playbacks can build up; the sounds may continue spilling out long after the button has been released.  Eventually the queued files will all play, and the sounds will stop.
 
-The timed pause can be done with **sleep()** as shown below, or with a **custom timer**.  A tutorial on Blocks timers is [here](https://github.com/WestsideRobotics/FTC-Timers/wiki).
+Also mention a Boolean flag to indicate a timer has finished?  This can be cleaner than a local loop as shown above for Autonomous.
+
+The timed pause can be done with **sleep()** as shown above, or with a **custom timer**.  A tutorial on Blocks timers is [here](https://github.com/WestsideRobotics/FTC-Timers/wiki).
 
 
 
