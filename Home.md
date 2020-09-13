@@ -11,37 +11,49 @@ A [different tutorial](https://github.com/WestsideRobotics/FTC-Sounds/wiki) show
 
 ### Step 1 - Telemetry.speak
 
-Open any old or new OpMode.  There isn't a Sample OpMode for this DS speaking feature.  The Sample called "cvxcv" sends spoken text only to the Robot Controller (RC phone).
+Open any old or new OpMode.  FTC Blocks doesn't offer a Sample OpMode for this DS speaking feature; the "ConceptTextToSpeech" Sample sends spoken text only to the Robot Controller (RC phone).
 
-In the left side menu, open Utilities, then Telemetry.  Click and drag out the purple Block "call Telemetry.speak".  For now, don't use the larger Block with languageCode and countryCode.
+In the left side menu, open Utilities, then Telemetry. 
+
+<p align="center">[[/images/0010-menu-telemetry-circle.png|]]<p>
+
+Click and drag out the purple Block "call Telemetry.speak".  For now, don't use the larger Block with languageCode and countryCode.
+
+<p align="center">[[/images/0020-menu-telemetry-speak-circle.png|]]<p>
 
 Place that basic Block in your OpMode, where you want the speaking to happen.
 
 Change the default "text" to the actual message that you want.  The OpMode will use Android's Text-To-Speech (TTS) feature to convert your typed words into spoken audio.
 
+<p align="center">[[/images/0030-hello-world-circle.png|]]<p>
+
+Unlike the regular typed Telemetry that appears on the DS screen, spoken audio Telemetry does not require a "Telemetry.update" command.
+
 ### Step 2 - Allow Time
 
-The command Telemetry.speak **begins** playing the spoken message.  The OpMode will immediately move to the next command.  If the program ends soon, your message might not finished playing.  Or, you might want the robot's next action to begin when the audio speech has finished.
+The command Telemetry.speak **begins** playing the spoken message.  The OpMode will immediately move to the next command.  If the program ends soon, your message might not finished playing.  Or, you might want the robot's next action to begin only when the audio speech has finished.
 
-So, you should manually allow time for your audio to play.  Unlike the Blocks TTS feature for RC phone, there is no Boolean variable "isSpeaking" that becomes FALSE when the audio has finished playing.
+So, you can manually allow time for your audio to play.  Unlike the Blocks TTS feature for RC phone, there is no Boolean variable "isSpeaking" that becomes FALSE when the audio has finished playing.
 
 You can estimate or measure the duration of the audio.  This works fairly well, assuming the audio begins playing immediately.
 
 The sleep() method is simple and will work, but no other new commands can begin during that time.
 
+<p align="center">[[/images/0040-sleep-circle.png|]]<p>
+
 A better way to wait, is to use a Timer, like this:
+
+<p align="center">[[/images/0050-timer-loop-circle.png|]]<p>
 
 It's optional for the Timer loop to include a printed message with audio playback status.
 
+<p align="center">[[/images/0060-timer-message-circle.png|]]<p>
 
+The loop can also include Blocks for checking sensors, starting or ending other robot actions, etc.  These would not be possible with a long sleep command.
 
 Timers in FTC Blocks are described in more detail at [this tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki#timer-examples).
 
 If the audio playback is not starting immediately or after a consistent delay, see below for a possible workaround.
-
-
-<p align="center">[[/Images/0120-My_Sounds-menu.png|]]<p>
-
 
 ### Step 3 - Testing
 
@@ -102,7 +114,11 @@ This will allow continued use of the basic purple "Telemetry.speak" Block in the
 
 You may have noticed a larger purple Block with languageCode and countryCode.  This allows choosing from multiple TTS languages downloaded to the phone.  Its use may be limited by memory allocation and other system-level factors.
 
-If that large Block's drop-down menu does not offer the code you need, pull the green label away.  In the bare grey field, type the country or region code needed.  These codes follow the standard Android convention which can be found online.
+<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
+
+If that large Block's drop-down menu does not offer the code you need, pull the green label away.  In the remaining bare grey field, type the country or region code needed.  These codes follow the standard Android convention which can be found online.
+
+<p align="center">[[/images/0620-language-code-circle.png|]]<p>
 
 In some cases, a language code alone will work, with no country code needed.
 
@@ -115,7 +131,7 @@ Blocks has no Boolean variable "isSpeaking" for Text-To-Speech on the Driver Sta
 
 For safety and convenience, add a secondary condition to the Repeat While loop.  After the WaitForStart command, the secondary condition can be **AND opModeIsActive**.  In the INIT section of your OpMode, use **AND NOT isStopRequested** -- don't use 'AND opModeIsActive' there, since you haven't yet pressed START (to make the OpMode active).
 
-This parallel/Boolean technique assumes that both messages start and end at the same time.  Ending should be fine, if you have not adjusted the playback speed of the RC text.  You might find the RC audio starts slightly later than the DS audio.  If you find the "echo" annoying, try a short (e.g. 50 millisecond) sleep between the two commands.  Or turn down the audio on the RC phone -- but then you'll miss other RC audio signals and warnings.  If using a REV Control Hub...  there's no speaker -- perfect!
+This parallel/Boolean technique assumes that (a) both messages start at the same time, and (b) you have not adjusted the playback speed of the RC text.  You might find the RC audio starts slightly later than the DS audio.  If you find the "echo" annoying, try a short (e.g. 50 millisecond) sleep between the two commands.  Or turn down the audio on the RC phone -- but then you'll miss other RC audio signals and warnings.  If using a REV Control Hub...  there's no speaker -- perfect!
 
 
 
@@ -135,7 +151,6 @@ Even if a **gamepad button** triggers playback in a repeat loop, a pause is stil
 
 The timed pause can be done with **sleep()** as shown below, or with a **custom timer**.  A tutorial on Blocks timers is [here](https://github.com/WestsideRobotics/FTC-Timers/wiki).
 
-<p align="center">[[/Images/0180-gamepad-loop.png|]]<p>
 
 
 ***
