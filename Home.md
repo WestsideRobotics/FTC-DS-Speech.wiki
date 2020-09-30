@@ -113,32 +113,38 @@ In Android, you can change the default language for TTS playback.  This is **not
 
 Language set-up requires a one-time download to the DS phone, so close the FTC app and open a regular Wi-Fi internet connection.
 
-In the DS phone's Settings menu, open "Languages & input".  Then choose "Text-to-speech output", **not** "Languages".
+In the DS phone's Settings menu, open "Languages & input".
 
-** image **
-<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
+LEFT IMAGE: Choose "Text-to-speech output", **not** "Languages".
+<br>RIGHT IMAGE: Next to "Google TTS Engine", touch the Settings icon (small gear).
 
-Next to "Google TTS Engine", touch the Settings icon (small image of a gear).
+<p align="center">[[/images/0710-0720-Languages.png|]]<p>
 
-** image **
-<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
+<br>LEFT IMAGE: Select "Install voice data".
+<br>RIGHT IMAGE:  Choose your preferred TTS language (and country/region dialect).
 
-Select "Install voice data", and choose the preferred language (and country/region dialect).  You may also choose a preferred **voice**; touch each one to hear a sample.
+<p align="center">[[/images/0730-0740-Languages.png|]]<p>
 
-** image **
-<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
+<br>LEFT IMAGE: Choose "Download", and wait for the language package to download from the internet.
+<br>RIGHT IMAGE: After download, choose a preferred **voice**; touch each one (on the Voice number) to hear a sample.  Then select the one you prefer.  The voice can be changed later without download, at this menu.
 
-After this download, navigate back and select the preferred TTS language (that you downloaded).
+<p align="center">[[/images/0750-0760-Languages.png|]]<p>
 
-** image **
-<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
+<br>LEFT IMAGE: Go back to the previous screen, and touch Language.
+<br>RIGHT IMAGE: Scroll down to display the preferred TTS language **that you downloaded**.
 
-That's it!  That language will now be the default for TTS playback on the DS phone.  This does **not** affect the language or TTS settings on the RC phone.
+<p align="center">[[/images/0770-0780-Languages.png|]]<p>
 
-With the TTS language reset, you may continue to use the basic purple "Telemetry.speak" Block in the instructions above.  Your text can now be typed in that language, including special/native text characters -- copy them from other documents or, for example, from Microsoft Word's Insert Symbol.  Numbers and Boolean values will be spoken in that language too!
+<br>LEFT IMAGE: Select your preferred (downloaded) TTS language. This can be changed anytime at this menu, for new languages already downloaded.
+<br>RIGHT IMAGE: The previous screen will now list your selected TTS language for this DS phone.  This is **not** the same as the overall system language for the phone.
 
-** image **
-<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
+<p align="center">[[/images/0785-0790-Languages.png|]]<p>
+
+<br>That's it!  Exit the Android Settings menu, and "Forget" the internet Wi-Fi.   Your settings on this DS phone did **not** affect the language or TTS settings on the RC phone.
+
+After setting the new TTS language, you may continue to use the basic purple "Telemetry.speak" Block in the instructions above.  Your text can now be typed in that language, including special/native text characters -- copy them from other documents or, for example, from Microsoft Word's Insert Symbol.  Numbers and Boolean values will be spoken in that language too!
+
+<p align="center">[[/images/0800-Language-text-arrows.png|]]<p>
 
 You may have noticed a larger purple Block with languageCode and countryCode.  This allows choosing from multiple TTS languages downloaded to the phone.  Its use may be limited by memory allocation and other system-level factors.
 
@@ -156,7 +162,6 @@ In some cases, a language code alone will work, with no country code needed.  _Â
 
 As noted above, FTC Blocks has no Boolean variable "isSpeaking" for Text-To-Speech on the Driver Station.  But that Boolean **does exist** for Robot Controller playback.  So, you could play the same message on both devices, and use the RC Boolean to know when the messages have stopped playing.
 
-**image**
 <p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
 
 In this example, each Repeat While loop adds a secondary condition for safety and convenience.  Note the OpMode's INIT section cannot use 'AND opModeIsActive', since the START button has not yet been pressed (to make the OpMode active).
@@ -181,11 +186,11 @@ TeleOp programs are **iterative** OpModes, meaning the code runs in a single ove
 
 If a **gamepad button** triggers your audio playback, there's a special problem.  The overall OpMode loop usually **cycles faster than a human can release the button**, causing a staccato of **repeated starts**.  A "backlog" of waiting playbacks can build up; the sounds may continue spilling out long after the button has been released.  Eventually the queued files will all play, and the sounds will stop.
 
-You might think of solving this with a timed pause (described above in Step 2), to allow the human driver to release the button.  But timed pauses should not be used in an iterative OpMode.  The program's main loop needs to run as fast as it can, without significant delays in each loop.
+You might think of solving this with a timed pause (described above in Step 2) immediately after "IF gamepad1.a", to allow the human driver enough time to release the button.  But simple timed pauses should **not** be used in an iterative OpMode.  The program's main loop needs to run as fast as it can, without significant delays in each cycle.
 
 Instead you could start a timer when the button is **first pressed**, then ignore that button until the timer has finished.  The timer gets checked with each loop of the main program.  This technique is described in a separate FTC Blocks [timers tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki).
 
-Another way is to set a Boolean variable, or 'flag', to indicate the button was pressed (the first time), then ignore that button while the variable is TRUE.  The variable can be reset to FALSE when the button has been physically released.
+Another technique is to set a Boolean variable, or 'flag', to indicate the button was pressed (the first time), then ignore that button while the variable is TRUE.  The variable can be reset to FALSE when the button has been physically released; no timer is needed.
 
 ** image **
 <p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
