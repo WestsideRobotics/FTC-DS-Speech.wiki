@@ -77,7 +77,7 @@ That's it!   Enjoy this fun and useful feature of FTC Blocks.
 - [Languages](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki/Home/#languages)
 - [Boolean for playback completion](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki/Home/#boolean-for-playback-completion)
 - [Toggle debug audio](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki/Home/#toggle-debug-audio)
-- [Sound triggers in TeleOp](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki/Home/#fast-replays-and-audio-triggers)
+- [Sound triggers in TeleOp](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki/Home/#sound-triggers-in-teleop)
 
 ***
 
@@ -125,7 +125,7 @@ LEFT IMAGE: Choose "Text-to-speech output", **not** "Languages".
 
 <p align="center">[[/images/0730-0740-Languages.png|]]<p>
 
-<br>LEFT IMAGE: Choose "Download", and wait for the language package to download from the internet.
+<br>LEFT IMAGE: Touch the "Download" icon, and wait for the language package to download from the internet.
 <br>RIGHT IMAGE: After download, choose a preferred **voice**; touch each one (on the Voice number) to hear a sample.  Then select the one you prefer.  The voice can be changed later without download, at this menu.
 
 <p align="center">[[/images/0750-0760-Languages.png|]]<p>
@@ -142,7 +142,7 @@ LEFT IMAGE: Choose "Text-to-speech output", **not** "Languages".
 
 <br>That's it!  Exit the Android Settings menu, and "Forget" the internet Wi-Fi.   Your settings on this DS phone did **not** affect the language or TTS settings on the RC phone.
 
-After setting the new TTS language, you may continue to use the basic purple "Telemetry.speak" Block in the instructions above.  Your text can now be typed in that language, including special/native text characters -- copy them from other documents or, for example, from Microsoft Word's Insert Symbol.  Numbers and Boolean values will be spoken in that language too!
+After setting the new TTS language, you may continue to use the basic purple "Telemetry.speak" Block in the instructions above.  Your text can now be typed in that language, including special/native text characters -- copy them from other documents or, for example, from Microsoft Word's Insert Symbol.  **Numbers and Boolean values will be spoken in that language too!**
 
 <p align="center">[[/images/0800-Language-text-arrows.png|]]<p>
 
