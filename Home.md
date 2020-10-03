@@ -57,11 +57,11 @@ Using timers in a **TeleOp** program (_iterative_ OpMode) is different.  The abo
 
 More uses of Timers in FTC Blocks are described in [this tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki#timer-examples).
 
-If the audio playback is not starting immediately or after a consistent delay, see [below](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki/Home/#fast-replays-and-audio-triggers) for a possible workaround.
-
 ### Step 3 - Testing
 
-Save and run your Autonomous OpMode.  Make sure you've turned up the Driver Station's audio volume (not the ringtone volume).
+Save and run your Autonomous OpMode.  **Turn up** the Driver Station's audio volume (not the ringtone volume).
+
+The very first playback of a TTS or recorded audio clip might be delayed for initial processing.  After this, the audio should start promptly and consistently.
 
 If the words don't sound the way you want, adjust the text.  Clearly understood audio is probably more important than the exact spelling or punctuation of the typed text.
 
