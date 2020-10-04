@@ -5,7 +5,9 @@ This tutorial shows how FTC Blocks can play **speaking audio** on the DS phone o
 
 Spoken audio can provide helpful feedback to programmers and robot operators, while the OpMode is running.  This can be more useful than audio on the Robot Controller (RC) phone, which is hard to hear in competition.  Note: the REV Control Hub has no built-in speaker.
 
-A [different tutorial](https://github.com/WestsideRobotics/FTC-Sounds/wiki) shows how FTC Blocks can play short sounds (**recorded** audio clips) on the RC phone and Driver Station (DS phone or REV Driver Station).
+_Note: spoken audio plays on the **RC phone** using TextToSpeech commands, found in the Android menu of Blocks.  This tutorial covers speech on the **DS phone** or Driver Station using other commands in the Telemetry menu._
+
+A [different tutorial](https://github.com/WestsideRobotics/FTC-Sounds/wiki) shows how FTC Blocks can play short sounds (**recorded** audio clips) on the RC phone and DS phone or Driver Station.
 
 ***
 
@@ -33,7 +35,7 @@ Unlike the regular typed Telemetry that appears on the DS screen, spoken audio T
 
 The command Telemetry.speak **begins playing** the spoken message.  The OpMode will immediately proceed to the next programmed command.  If the program ends soon, your message might not finished playing.  Or, you might want the robot's next action to begin only when the audio speech has finished.
 
-So, you can manually allow time for your audio to play.  Unlike the Blocks TTS feature for RC phone, there is no Boolean variable "isSpeaking" that becomes FALSE when the audio has finished playing.
+So, you can manually allow time for your audio to play.  Unlike the Blocks TTS feature for RC phones, there is no Boolean variable "isSpeaking" that becomes FALSE when the audio has finished playing.
 
 You can estimate or measure the duration of the audio.  This works fairly well, assuming the audio begins playing immediately.
 
@@ -51,23 +53,23 @@ Sometimes it's helpful for a Timer loop to include a printed message with robot 
 
 The loop can also include Blocks for checking sensors, starting or ending other robot actions, etc.  These would not be possible during a long Sleep command.
 
-This waiting technique is most useful for **Autonomous** programs, where programmed events happen in sequence (_linear_ OpMode).
+This waiting technique works best in **Autonomous** programs, where programmed events happen in sequence (_linear_ OpMode).
 
 Using timers in a **TeleOp** program (_iterative_ OpMode) is different.  The above code samples appear in the OpMode's **INIT section** (before "waitForStart"), to simply introduce the concept of waiting for audio to finish.  Do **not** use the above samples in the **RUN section** of a real FTC TeleOp OpMode.  See the Advanced Topic called [Sound triggers in TeleOp](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki/Home/#sound-triggers-in-teleop) below.
 
-More uses of Timers in FTC Blocks are described in [this tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki#timer-examples).
+_Note: more uses of Timers in FTC Blocks are described in [this tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki#timer-examples)._
 
 ### Step 3 - Testing
 
-Save and run your Autonomous OpMode.  **Turn up** the Driver Station's audio volume (not the ringtone volume).
+Save and run your Autonomous OpMode.  **Turn up** the audio volume on the Driver Station or DS phone (not the ringtone volume).
 
-The very first playback of a TTS or recorded audio clip might be delayed for initial processing.  After this, the audio should start promptly and consistently.
+The first one or two playbacks of a TTS or recorded audio clip might be delayed for initial processing.  After this, the audio should start promptly and consistently.  Consider pre-playing key sounds, for reliable fast response later.
 
 If the words don't sound the way you want, adjust the text.  Clearly understood audio is probably more important than the exact spelling or punctuation of the typed text.
 
 <p align="center">[[/images/0090-phonetic-spelling.png|]]<p>
 
-That's it!   Enjoy this fun and useful feature of FTC Blocks.
+**That's it!   Enjoy this fun and useful feature of FTC Blocks.**
 
 
 ***
@@ -82,7 +84,6 @@ That's it!   Enjoy this fun and useful feature of FTC Blocks.
 - [Boolean for playback completion](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki/Home/#boolean-for-playback-completion)
 
 ***
-
 
 ## Use in Development
 
@@ -106,34 +107,34 @@ Even better, this feature can say (in words) a value coming directly from an enc
 
 <p align="center">[[/images/0080-trigger-value-circle.png|]]<p>
 
+_Note: this code sample illustrates the concept of speaking sensor values.  Do not pause a real FTC OpMode for 3 seconds!_
+
 The "create text" Block expands the ways that DS Speech can help with development and debugging.  And in competition, this can reduce the need for a Coach/Driver to constantly monitor and call out robot data from the DS screen.
 
 
 ## Sound triggers in TeleOp
 
-Special handling is sometimes needed for playing sounds and speech in a TeleOp or driver-controlled program.
+Special handling is sometimes needed for playing sounds and speech in a **TeleOp** or driver-controlled program.
 
-TeleOp programs are **iterative** OpModes, meaning the code runs in a single overall loop.  This loop cycles or repeats very fast, often every 5-10 milliseconds.
+TeleOp programs are **iterative** OpModes, meaning the code runs in a single overall loop.  This loop cycles or repeats very fast, sometimes every 10 to 50 milliseconds.
 
-If a **gamepad button** triggers your audio playback, there's a special problem.  The overall OpMode loop usually **cycles faster than a human releases the button**, causing a staccato of **repeated starts**.  A "backlog" of waiting playbacks can build up; the sounds may continue spilling out long after the button has been released.  Eventually the queued files will all play, and the sounds will stop.
+If a **gamepad button** triggers your audio playback, there's a special problem.  The overall OpMode loop usually **cycles faster than a human releases the button**, causing a staccato of **repeated starts**.
 
-You might think of solving this with a timed pause (described above in Step 2) immediately after "IF gamepad1.a", to allow the human driver enough time to release the button.  But simple timed pauses should **not** be used in an iterative OpMode.  The program's main loop needs to run as fast as it can, without significant delays in each cycle.
+You might think of solving this with a timed pause (described above in Step 2) immediately after detecting a button-press, to allow the human driver enough time to release the button.  But simple timed pauses should **not** be used in an iterative OpMode.  The program's main loop needs to run as fast as it can, without significant delays in each cycle.
+
+<p align="center">[[/images/1010-TeleOp-sounds-circle.png|]]<p>
 
 Instead you could start a timer when the button is **first pressed**, then ignore that button until the timer has finished.  The timer gets checked with each loop of the main program.  
 
-** image **
-<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
+<p align="center">[[/images/1020-TeleOp-sounds-circle.png|]]<p>
 
+Another technique is to set a Boolean variable, or 'flag', to indicate the button was pressed (the first time), then ignore that button while the variable is TRUE.  The variable can be reset to FALSE when the button has been **physically released**; no timer is needed.
 
-Another technique is to set a Boolean variable, or 'flag', to indicate the button was pressed (the first time), then ignore that button while the variable is TRUE.  The variable can be reset to FALSE when the button has been physically released; no timer is needed.
-
-** image **
-<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
-
+<p align="center">[[/images/1030-TeleOp-sounds-circle.png|]]<p>
 
 You can also use a **timer and Boolean together**.  This is shown as Example #5 called [Device timer in TeleOp](https://github.com/WestsideRobotics/FTC-Timers/wiki#5-device-timer-in-teleop), at a separate FTC Blocks [timers tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki).
 
-All these same solutions can be used when the audio is **triggered by a sensor** or other event on the robot.  If the audio starts when a touch sensor is pressed, for example, the playback would keep starting continuously if the sensor stays "pressed".  Annoying!  Use a timer and/or flag to initiate a **single start**, allowing the iterative OpMode to continue looping without repeating the audio starts.
+All these same solutions can be used when the audio is **triggered by a sensor** or other event on the robot.  If the audio starts when a touch sensor is pressed, for example, the playback could keep starting continuously if the sensor stays "pressed".  Annoying!  Use a timer and/or flag to initiate a **single start**, allowing the iterative OpMode to continue looping without repeating the audio starts.
 
 
 ## Languages
@@ -147,31 +148,31 @@ In the DS phone's Settings menu, open "Languages & input".
 LEFT IMAGE: Choose "Text-to-speech output", **not** "Languages".
 <br>RIGHT IMAGE: Next to "Google TTS Engine", touch the Settings icon (small gear).
 
-<p align="center">[[/images/0710-0720-Languages.png|]]<p>
+<p align="center">[[/images/0710-0720-Languages-size2.png|]]<p>
 
 <br>LEFT IMAGE: Select "Install voice data".
 <br>RIGHT IMAGE:  Choose your preferred TTS language (and country/region dialect).
 
-<p align="center">[[/images/0730-0740-Languages.png|]]<p>
+<p align="center">[[/images/0730-0740-Languages-size2.png|]]<p>
 
 <br>LEFT IMAGE: Touch the "Download" icon, and wait for the language package to download from the internet.
 <br>RIGHT IMAGE: After download, choose a preferred **voice**; touch each one (on the Voice number) to hear a sample.  Then select the one you prefer.  The voice can be changed later without download, at this menu.
 
-<p align="center">[[/images/0750-0760-Languages.png|]]<p>
+<p align="center">[[/images/0750-0760-Languages-size2.png|]]<p>
 
 <br>LEFT IMAGE: Go back to the previous screen, and touch Language.
 <br>RIGHT IMAGE: Scroll down to display the preferred TTS language **that you downloaded**.
 
-<p align="center">[[/images/0770-0780-Languages.png|]]<p>
+<p align="center">[[/images/0770-0780-Languages-size2.png|]]<p>
 
 <br>LEFT IMAGE: Select your preferred (downloaded) TTS language. This can be changed anytime at this menu, for new languages already downloaded.
 <br>RIGHT IMAGE: The previous screen will now list your selected TTS language for this DS phone.  This is **not** the same as the overall system language for the phone.
 
-<p align="center">[[/images/0785-0790-Languages.png|]]<p>
+<p align="center">[[/images/0785-0790-Languages-size2.png|]]<p>
 
-<br>That's it!  Exit the Android Settings menu, and "Forget" the internet Wi-Fi.   Your settings on this DS phone did **not** affect the language or TTS settings on the RC phone.
+<br>That's it!  Exit the Android Settings menu, "Forget" the internet Wi-Fi, Airplane Mode on, turn Wi-Fi back on.  Your settings on this DS phone did **not** affect the language or TTS settings on the RC phone.
 
-After setting the new TTS language, you may continue to use the basic purple "Telemetry.speak" Block in the instructions above.  Your text can now be typed in that language, including special/native text characters -- copy them from other documents or, for example, from Microsoft Word's Insert Symbol.  **Numbers and Boolean values will be spoken in that language too!**
+After setting the new TTS language, you may continue to use the basic purple "Telemetry.speak" Block in the instructions above.  Your text can now be typed in that language, including **special/native text characters** -- copy them from other documents or from, for example, Microsoft Word's Insert Symbol.  **Numbers and Boolean values will be spoken in that language too!**
 
 <p align="center">[[/images/0800-Language-text-arrows.png|]]<p>
 
@@ -181,7 +182,7 @@ You may have noticed a larger purple Block with languageCode and countryCode.  T
 
 To refresh that large Block's drop-down menu after installing a new Android TTS language, pull that Block again from the menu.  A previously placed Block will not update itself with added language codes.
 
-If that Block's drop-down menu still does not offer the code you need, pull the green label away.  In the remaining bare grey field, type the country or region code needed.  These codes follow the standard Android convention which can be found online.
+If that Block's drop-down menu still does not offer the code you need, pull the green label away.  In the remaining bare grey field, type the country or region code needed.  These codes follow the [standard ISO conventions](https://www.iban.com/country-codes).
 
 <p align="center">[[/images/0620-language-code-circle.png|]]<p>
 
@@ -189,25 +190,31 @@ In some cases, a language code alone will work, with no country code needed.  _Â
 
 ## Toggle debug audio
 
-Audio cues for key Autonomous OpMode actions are useful for debugging, but can slow down the overall action sequence.  Manually adding, removing and re-adding these TTS messages takes a lot of work.  Consider using a single Boolean variable (e.g. "useAudio") to turn on and off all such TTS messages.  When the OpMode is ready for smooth/continuous runs, simply change "useAudio" from TRUE to FALSE at the top of the program.  Now there's no need to manually add/delete all the message code from your OpMode.
+Audio cues for key Autonomous OpMode actions are useful for debugging, but can slow down the overall action sequence.  Manually adding, removing and re-adding these spoken Telemetry messages takes a lot of work.  Consider using a single Boolean variable, or toggle, to turn on and off all such messages.
 
-** image **
-<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
+When the OpMode is ready for smooth/continuous runs, simply change the toggle (e.g. "useAudio") from TRUE to FALSE at the top of the program.  Now there's no need to manually add/delete all the message code from your OpMode.
 
-A more advanced solution is for the Driver/Coach to set this Boolean during INIT, using the gamepad.  A fun programming exercise!
+<p align="center">[[/images/1110-toggle-circle.png|]]<p>
+
+_Note: consider adding timed pauses between robot actions, also subject to the same overall toggle.  This can greatly improve your Autonomous program testing._
+
+A more advanced solution is for the Driver/Coach to set this toggle during INIT, using the gamepad.  A fun programming exercise!
 
 ## Boolean for playback completion
 
-As noted above, FTC Blocks has no Boolean variable "isSpeaking" for Text-To-Speech on the Driver Station.  But that Boolean **does exist** for Robot Controller playback.  So, you could play the same message on both devices, and use the RC Boolean to know when the messages have stopped playing.
+As noted above, FTC Blocks has no Boolean variable "isSpeaking" for Text-To-Speech Telemetry on the Driver Station.  But that Boolean **does exist** for Robot Controller (RC) playback.  So, you could play the same message on both devices, and use the RC Boolean to know when the messages have stopped playing.
 
-<p align="center">[[/images/0610-menu-telemetry-language-circle.png|]]<p>
+<p align="center">[[/images/1210-dual-audio-circle.png|]]<p>
 
-In this example, each Repeat While loop adds a secondary condition for safety and convenience.  Note the OpMode's INIT section cannot use 'AND opModeIsActive', since the START button has not yet been pressed (to make the OpMode active).
+This parallel/Boolean technique assumes that (a) both messages start at the same time, and (b) you have not adjusted the playback speed of the RC text.  You might find the RC audio starts slightly later than the DS audio.  If you find the "echo" annoying, try a short (e.g. 50 millisecond) Sleep between the two commands, as shown above.  Or you could turn down the audio on the RC phone, but you'll miss other RC audio signals and warnings.  Note that the REV Control Hub has no built-in speaker -- no echo!
 
-This parallel/Boolean technique assumes that (a) both messages start at the same time, and (b) you have not adjusted the playback speed of the RC text.  You might find the RC audio starts slightly later than the DS audio.  If you find the "echo" annoying, try a short (e.g. 50 millisecond) Sleep between the two commands.  Or you could turn down the audio on the RC phone, but you'll miss other RC audio signals and warnings.  Note that the REV Control Hub has no built-in speaker -- no echo!
+Again, the first one or two playbacks might need extra time for processing.  Consider pre-playing key sounds, for reliable fast response later.
+
+Note the above code sample should not be placed in the RUN section of an iterative OpMode, as discussed in [Sound triggers in TeleOp](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki/Home/#sound-triggers-in-teleop).  It could be used in the INIT section, or in a linear (Autonomous) OpMode.
 
 ***
 
-.
+<br><i>Questions, comments and corrections to: westsiderobotics@verizon.net</i>
+<br>
+<br>
 
-<i>Questions, comments and corrections to: westsiderobotics@verizon.net</i>
